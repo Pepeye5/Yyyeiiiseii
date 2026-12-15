@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fff7f9">
+    <meta name="description" content="A little corner of the internet, made for Ayo by Jesse.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='54' font-size='56' fill='%23e8527a'%3E%E2%99%A1%3C/text%3E%3C/svg%3E">
+    <title>For Ayo, sha 💗</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./config.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <main>
+      <section class="lock-screen" id="lock-screen" aria-labelledby="lock-title">
+        <div class="lock-card">
+          <span class="eyebrow">A tiny internet corner, just for you</span>
+          <div class="lock-heart" aria-hidden="true">♡</div>
+          <h1 id="lock-title">Hold on, Ayo.</h1>
+          <p>What do I call you when my network is down?</p>
+          <form id="lock-form">
+            <label class="sr-only" for="answer">The name Jesse calls you</label>
+            <input id="answer" name="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your very official title">
+            <button class="button button-primary" type="submit">Let me in <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="feedback" id="lock-feedback" role="status" aria-live="polite"></p>
+          <p class="lock-foot">No pressure. The router is already stressed.</p>
+        </div>
+      </section>
+
+      <div class="site-shell" id="site-shell" hidden>
+        <header class="topbar">
+          <a class="wordmark" href="#top" aria-label="For Ayo, back to top"><span>for</span> ayo <i>♡</i></a>
+          <div class="top-actions">
+            <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+            <button class="bts-toggle" id="bts-toggle" type="button" aria-pressed="false"><span class="toggle-dot"></span><span>BTS mode</span></button>
+          </div>
+        </header>
+
+        <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <span class="eyebrow" id="hero-kicker"></span>
+            <h1 id="hero-title">A chat that<br><em>started everything.</em></h1>
+            <p id="hero-intro"></p>
+          </div>
+          <div class="chat-card">
+            <div class="chat-head">
+              <span class="avatar">J</span>
+              <div><strong>Jesse</strong><small>online, allegedly</small></div>
+              <span class="chat-menu" aria-hidden="true">•••</span>
+            </div>
+            <div class="chat-body" id="chat-body" aria-live="polite" aria-label="Your first messages"></div>
+            <button class="chat-continue" id="chat-continue" type="button">Tap to rewind the lore <span aria-hidden="true">↓</span></button>
+          </div>
+          <p class="scroll-hint">The rest is just us being unserious <span aria-hidden="true">⌄</span></p>
+        </section>
+
+        <section class="section-wrap timeline-section" id="timeline" aria-labelledby="timeline-title">
+          <div class="section-heading">
+            <span class="eyebrow">Exhibit A: the beginning</span>
+            <h2 id="timeline-title">The chat <em>receipts.</em></h2>
+            <p id="timeline-intro"></p>
+          </div>
+          <div class="timeline" id="timeline-list"></div>
+          <p class="timeline-progress" id="timeline-progress" aria-live="polite"></p>
+          <div class="timeline-actions">
+            <button class="button button-primary" id="timeline-continue" type="button" hidden>Continue to the next chapter ↓</button>
+          </div>
+        </section>
+
+        <section class="section-wrap jar-section" id="jar" aria-labelledby="jar-title">
+          <div class="section-heading">
+            <span class="eyebrow">Open when you need a reminder</span>
+            <h2 id="jar-title">The compliment <em>jar.</em></h2>
+            <p id="jar-intro"></p>
+          </div>
+          <div class="jar-layout">
+            <button class="jar-illustration" id="jar-button" type="button" aria-label="Pick a folded compliment">
+              <span class="jar-lid"></span><span class="jar-glass"><i>♡</i><b>open one</b><span class="paper paper-one"></span><span class="paper paper-two"></span><span class="paper paper-three"></span></span>
+              <span class="jar-base"></span>
+            </button>
+            <div class="note-card" id="note-card" aria-live="polite">
+              <span class="note-label" id="note-label">A note for you</span>
+              <p id="note-text">Tap the jar. I put the nice things where you can reach them.</p>
+              <span class="note-signature">— Jesse, obviously</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-wrap bts-section" id="bts-corner" aria-labelledby="bts-title">
+          <div class="section-heading">
+            <span class="eyebrow">Purple mode, activated</span>
+            <h2 id="bts-title">The BTS <em>corner.</em></h2>
+            <p id="bts-intro"></p>
+          </div>
+          <button class="purple-heart" id="purple-heart" type="button" aria-label="Tap the purple heart for a reminder">♥</button>
+          <div class="bts-grid">
+            <div class="quiet-card">
+              <h3 id="bts-links-title"></h3>
+              <div class="link-list" id="bts-links"></div>
+            </div>
+            <div class="quiet-card bias-card">
+              <h3 id="bias-title"></h3>
+              <label class="sr-only" for="bias-picker">Choose your bias</label>
+              <select id="bias-picker"></select>
+              <p class="bias-reaction" id="bias-reaction" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-wrap hug-section" id="hug-bank" aria-labelledby="hug-title">
+          <div class="section-heading">
+            <span class="eyebrow">A very serious financial institution</span>
+            <h2 id="hug-title">The hug <em>bank.</em></h2>
+            <p id="hug-intro"></p>
+          </div>
+          <div class="hug-bank-card">
+            <div class="hug-counter"><span>Hugs owed</span><strong id="hug-count">2</strong></div>
+            <div class="hug-visual" id="hug-visual" aria-hidden="true"><span>♡</span></div>
+            <p class="hug-feedback" id="hug-feedback" aria-live="polite"></p>
+            <div class="hug-actions">
+              <button class="button button-soft" id="side-hug" type="button">Side hug</button>
+              <button class="button button-primary" id="bear-hug" type="button">Pay one: bear hug</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-wrap helpdesk-section" id="helpdesk" aria-labelledby="helpdesk-title">
+          <div class="section-heading">
+            <span class="eyebrow">Yyyeiiiseii Support</span>
+            <h2 id="helpdesk-title">IT helpdesk, <em>unfortunately.</em></h2>
+            <p id="helpdesk-intro"></p>
+          </div>
+          <form class="ticket-card" id="ticket-form">
+            <label for="ticket-problem" id="ticket-label"></label>
+            <textarea id="ticket-problem" rows="2" required maxlength="240" placeholder="Outlook, network, printer drama..."></textarea>
+            <button class="button button-primary" type="submit">Submit ticket <span aria-hidden="true">↗</span></button>
+            <p class="ticket-reply" id="ticket-reply" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="section-wrap scoop-section" id="scoop-stack" aria-labelledby="scoop-title">
+          <div class="section-heading">
+            <span class="eyebrow">One highly scientific challenge</span>
+            <h2 id="scoop-title">Scoop <em>stack.</em></h2>
+            <p id="scoop-intro"></p>
+          </div>
+          <div class="game-card">
+            <div class="game-top"><span id="scoop-count">Scoops: 0 / 7</span><span id="scoop-flavour">Flavour: vanilla</span></div>
+            <div class="scoop-playfield" id="scoop-playfield" aria-label="Catch falling ice cream scoops"></div>
+            <div class="cone" aria-hidden="true"><span id="cone-stack"></span><i></i></div>
+            <p class="game-message" id="game-message" role="status" aria-live="polite"></p>
+            <button class="button button-soft" id="scoop-start" type="button">Start the scoop operation</button>
+          </div>
+        </section>
+
+        <section class="section-wrap corner-section" id="ayo-corner" aria-labelledby="corner-title">
+          <div class="section-heading">
+            <span class="eyebrow">Your tabs, but make them cute</span>
+            <h2 id="corner-title">Ayo’s <em>corner.</em></h2>
+            <p id="corner-intro"></p>
+          </div>
+          <div class="now-playing">
+            <div class="record" aria-hidden="true"><span>♡</span></div>
+            <div class="playing-info"><span id="playing-label"></span><h3 id="playing-title"></h3><p id="playing-subtitle"></p></div>
+            <span class="playing-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="music-links" id="music-links" aria-label="Music searches"></div>
+          <div class="shelf-card">
+            <h3 id="shelf-title"></h3>
+            <div class="shelf-items" id="shelf-items"></div>
+          </div>
+        </section>
+
+        <section class="section-wrap voice-section" id="voice-note" aria-labelledby="voice-title">
+          <div class="section-heading">
+            <span class="eyebrow">A small audio confession</span>
+            <h2 id="voice-title">Voice <em>note.</em></h2>
+          </div>
+          <div class="voice-list" id="voice-list"></div>
+        </section>
+
+        <section class="section-wrap owed-section" id="still-owed" aria-labelledby="owed-title">
+          <div class="section-heading">
+            <span class="eyebrow">A contract, in spirit only</span>
+            <h2 id="owed-title">Still <em>owed.</em></h2>
+            <p id="owed-intro"></p>
+          </div>
+          <div class="owed-card" id="owed-list"></div>
+          <p class="owed-progress" id="owed-progress" aria-live="polite"></p>
+        </section>
+
+        <section class="section-wrap letter-section" id="last-page" aria-labelledby="letter-title">
+          <div class="letter-card">
+            <span class="eyebrow">The bit I mean with my whole chest</span>
+            <h2 id="letter-title">One last <em>thing.</em></h2>
+            <p class="letter-text" id="letter-text"></p>
+            <p class="letter-signature" id="letter-signature"></p>
+            <a class="button button-primary wattpad-link" id="wattpad-link" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <p class="footer-note" id="footer-note"></p>
+        </section>
+      </div>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
