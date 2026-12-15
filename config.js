@@ -73,8 +73,7 @@ window.LOVE_LETTER = {
   shelfTitle: "On the shelf (and in your heart)",
   shelfItems: ["Fantasy novels", "Levi & Mikasa", "Food videos", "Movie soundtracks", "Jagun Jagun"],
   voiceNotes: [
-    { label: "Ayo’s favourite · December", caption: "The shorter one you like best.", file: "./ayo-favourite-december.m4a" },
-    { label: "Jesse’s favourite · November", caption: "The one I play more than I should.", file: "./jesse-favourite-november.m4a" }
+    { label: "Ayo’s favourite · December", caption: "The shorter one you like best.", file: "./ayo-favourite-december.m4a.m4a" }
   ],
   owedIntro: "Tap a promise when it’s been done. I will not dispute the evidence.",
   owedItems: ["Cook for two", "Watch Death Note together", "Watch Jagun Jagun", "Finish season 4", "A proper bear hug", "Spotify Wrapped comparison", "BTS watch-along"],
