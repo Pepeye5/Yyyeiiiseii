@@ -23,7 +23,11 @@ window.LOVE_LETTER = {
     "You told me you'd step away rather than put your feelings on someone who didn't share them. That's rare. You protect your own heart and still handle mine like it's glass.",
     "You cry at movies and then warn me you'll stop telling me. Please don't. I want every soft thing about you."
   ],
-  btsIntro: "Purple the whole place up, then pick your bias. I promise not to judge your answer. Much.",
+  btsIntro: "Purple the whole place up. Jungkook and Jimin are your VIPs, but I’ll let you pick the bias of the moment.",
+  favoriteBtsMembers: [
+    { name: "Jungkook", reaction: "Jungkook gets the golden-maknae spotlight. Your taste is noted and respected." },
+    { name: "Jimin", reaction: "Jimin gets the stage-presence-and-soft-smile spotlight. Also an excellent choice." }
+  ],
   btsLinksTitle: "A little listening queue",
   btsLinks: ["BTS", "BTS · Tiny Desk", "BTS · live performances"].map((label, index) => ({
     label,
@@ -39,6 +43,31 @@ window.LOVE_LETTER = {
     { name: "Jimin", reaction: "Soft smile, lethal performance. You know what you’re doing." },
     { name: "V", reaction: "A taste for mystery and a very good face. Naturally." },
     { name: "Jungkook", reaction: "The golden maknae pick. I knew you had range." }
+  ],
+  numbersIntro: "Your favourite number gets its own little button. And there’s one number with a message hiding inside it.",
+  luckyNumber: {
+    caption: "AYO’S GO-TO NUMBER",
+    prompt: "Tap your number. I remembered, ehn.",
+    reveal: "Four is officially reserved for you. Tap it whenever you need a tiny reminder that someone is very glad you’re in his life."
+  },
+  loveCode: {
+    caption: "A LITTLE NUMBER CODE",
+    title: "Can you unlock 5201314?",
+    prompt: "Tap the digits in order. I’ll let you know when you crack it.",
+    code: "5201314",
+    keypadDigits: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"],
+    clearLabel: "Start over",
+    wrongMessage: "Not quite, ehn. Clear it and try that number again.",
+    successMessage: "520 = “I love you”; 1314 = “for a lifetime.” Put them together and you get: I love you for a lifetime. I like the sound of that with you."
+  },
+  aotIntro: "You made me watch Attack on Titan, then changed how I felt about a character I was sure I hated—just by letting me hear your side of the story.",
+  perspectivePrompt: "I thought my mind was made up about that character...",
+  perspectiveTap: "Tap to see what your perspective did to it ↗",
+  perspectiveReveal: "Then you told me what you saw in them. I listened, and suddenly the story had another side I couldn’t unsee. I love that you can make me reconsider someone without telling me what to think. Your perspective stayed with me long after the episode ended.",
+  poemsIntro: "A couple of lines that feel like the way my mind keeps finding its way back to you.",
+  poems: [
+    "I see you everywhere in the stars, in the river to me you're everything that exists",
+    "You are the verse i never learned to write, yet somehow already know by heart"
   ],
   hugIntro: "Current account: 2 hugs. Side-hug requests are subject to management review.",
   sideHugReply: "DECLINED 😤 This bank does not accept half-measures.",
