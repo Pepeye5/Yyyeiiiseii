@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const c = window.LOVE_LETTER;
-  const defaults = { unlocked: false, chapters: 0, hugs: 2, checked: [], theme: "light", bts: false, jarIndex: 0, jarOrder: [], jarFinished: false };
+  const defaults = { unlocked: false, chapters: 0, hugs: 2, checked: [], theme: "light", bts: false, jarIndex: 0, jarOrder: [], jarFinished: false, luckyFourSeen: false, loveCodeUnlocked: false, perspectiveSeen: false, favoriteBtsMember: "" };
   let state = { ...defaults };
   let toastTimer;
   let scoopTimer = null;
@@ -73,6 +73,30 @@
     $("#timeline-intro").textContent = c.timelineIntro;
     $("#jar-intro").textContent = c.jarIntro;
     $("#bts-intro").textContent = c.btsIntro;
+    $("#numbers-intro").textContent = c.numbersIntro;
+    $("#lucky-number-caption").textContent = c.luckyNumber.caption;
+    $("#lucky-number-prompt").textContent = c.luckyNumber.prompt;
+    $("#lucky-four-note").textContent = c.luckyNumber.reveal;
+    $("#love-code-caption").textContent = c.loveCode.caption;
+    $("#love-code-title").textContent = c.loveCode.title;
+    $("#love-code-prompt").textContent = c.loveCode.prompt;
+    $("#code-clear").textContent = c.loveCode.clearLabel;
+    $("#aot-intro").textContent = c.aotIntro;
+    $("#perspective-prompt").textContent = c.perspectivePrompt;
+    $("#perspective-tap").textContent = c.perspectiveTap;
+    $("#perspective-reveal").textContent = c.perspectiveReveal;
+    $("#poems-intro").textContent = c.poemsIntro;
+    c.poems.forEach((text, index) => {
+      const card = document.createElement("blockquote");
+      card.className = "poem-card";
+      const quote = document.createElement("p");
+      quote.textContent = text;
+      const number = document.createElement("span");
+      number.className = "poem-number";
+      number.textContent = `0${index + 1}`;
+      card.append(quote, number);
+      $("#poem-list").append(card);
+    });
     $("#bts-links-title").textContent = c.btsLinksTitle;
     $("#bias-title").textContent = c.biasTitle;
     $("#hug-intro").textContent = c.hugIntro;
@@ -119,6 +143,25 @@
       picker.append(item);
     });
     $("#bias-reaction").textContent = c.biasOptions[0].reaction;
+    c.favoriteBtsMembers.forEach((member) => {
+      const button = document.createElement("button");
+      button.className = "favorite-bias-button";
+      button.type = "button";
+      button.textContent = member.name;
+      button.setAttribute("aria-pressed", String(state.favoriteBtsMember === member.name));
+      button.addEventListener("click", () => {
+        state.favoriteBtsMember = member.name;
+        $("#favorite-bias-reaction").textContent = member.reaction;
+        $("#favorite-biases").querySelectorAll(".favorite-bias-button").forEach((choice) => {
+          choice.setAttribute("aria-pressed", String(choice === button));
+        });
+        save();
+        toast(`${member.name} has VIP status. Obviously.`);
+      });
+      $("#favorite-biases").append(button);
+    });
+    const savedFavorite = c.favoriteBtsMembers.find((member) => member.name === state.favoriteBtsMember);
+    if (savedFavorite) $("#favorite-bias-reaction").textContent = savedFavorite.reaction;
     c.btsLinks.forEach((link) => $("#bts-links").append(makeLink(link.label, link.url)));
     c.musicLinks.forEach((link) => {
       const encoded = encodeURIComponent(link.query);
@@ -335,6 +378,94 @@
       toast(state.bts ? "I purple you 💜" : "Back to pink. Still cute.");
     });
   };
+  const setupPersonalNumbers = () => {
+    const four = $("#lucky-four");
+    const fourNote = $("#lucky-four-note");
+    four.setAttribute("aria-expanded", String(state.luckyFourSeen));
+    fourNote.hidden = !state.luckyFourSeen;
+    four.addEventListener("click", () => {
+      state.luckyFourSeen = !state.luckyFourSeen;
+      four.setAttribute("aria-expanded", String(state.luckyFourSeen));
+      fourNote.hidden = !state.luckyFourSeen;
+      save();
+      toast(state.luckyFourSeen ? "Lucky number 4, reserved for Ayo. 💗" : "The four is hiding again.");
+    });
+
+    let entered = [];
+    const slots = $("#code-slots");
+    const feedback = $("#code-feedback");
+    const reveal = $("#code-reveal");
+    reveal.textContent = c.loveCode.successMessage;
+    const renderCode = () => {
+      slots.replaceChildren();
+      for (let index = 0; index < c.loveCode.code.length; index++) {
+        const slot = document.createElement("span");
+        slot.className = "code-slot";
+        slot.textContent = entered[index] || "·";
+        slots.append(slot);
+      }
+    };
+    const unlockCode = () => {
+      state.loveCodeUnlocked = true;
+      reveal.hidden = false;
+      feedback.textContent = "";
+      save();
+      toast("Code cracked. That’s a very long time to like someone. 💞");
+    };
+    c.loveCode.keypadDigits.forEach((digit) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "keypad-button";
+      button.textContent = digit;
+      button.setAttribute("aria-label", `Enter ${digit}`);
+      button.disabled = state.loveCodeUnlocked;
+      button.addEventListener("click", () => {
+        if (state.loveCodeUnlocked || entered.length >= c.loveCode.code.length) return;
+        entered.push(digit);
+        renderCode();
+        if (entered.length === c.loveCode.code.length) {
+          if (entered.join("") === c.loveCode.code) {
+            unlockCode();
+            $("#number-pad").querySelectorAll("button").forEach((key) => { key.disabled = true; });
+          } else {
+            entered = [];
+            feedback.textContent = c.loveCode.wrongMessage;
+            renderCode();
+            toast("That number didn’t quite unlock it. Try again.");
+          }
+        } else {
+          feedback.textContent = `${entered.length} of ${c.loveCode.code.length} digits entered.`;
+        }
+      });
+      $("#number-pad").append(button);
+    });
+    $("#code-clear").addEventListener("click", () => {
+      if (state.loveCodeUnlocked) return;
+      entered = [];
+      feedback.textContent = "Fresh start. You’ve got this.";
+      renderCode();
+      toast("Code cleared.");
+    });
+    if (state.loveCodeUnlocked) {
+      entered = c.loveCode.code.split("");
+      reveal.textContent = c.loveCode.successMessage;
+      reveal.hidden = false;
+      $("#number-pad").querySelectorAll("button").forEach((key) => { key.disabled = true; });
+    }
+    renderCode();
+
+    const perspectiveButton = $("#perspective-card");
+    const perspectiveReveal = $("#perspective-reveal");
+    perspectiveButton.setAttribute("aria-expanded", String(state.perspectiveSeen));
+    perspectiveReveal.hidden = !state.perspectiveSeen;
+    perspectiveButton.addEventListener("click", () => {
+      state.perspectiveSeen = !state.perspectiveSeen;
+      perspectiveButton.setAttribute("aria-expanded", String(state.perspectiveSeen));
+      perspectiveReveal.hidden = !state.perspectiveSeen;
+      save();
+      toast(state.perspectiveSeen ? "You changed my mind about more than the show, ehn." : "That conversation can stay with us.");
+    });
+  };
   const setupHugs = () => {
     const count = $("#hug-count");
     const bear = $("#bear-hug");
@@ -485,6 +616,7 @@
     initContent();
     setupLock();
     setupTheme();
+    setupPersonalNumbers();
     setupJar();
     setupHugs();
     setupHelpdesk();
