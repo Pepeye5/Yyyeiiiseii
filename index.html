@@ -97,6 +97,8 @@
             <p id="bts-intro"></p>
           </div>
           <button class="purple-heart" id="purple-heart" type="button" aria-label="Tap the purple heart for a reminder">♥</button>
+          <div class="favorite-biases" id="favorite-biases" aria-label="Your BTS favourites"></div>
+          <p class="favorite-bias-reaction" id="favorite-bias-reaction" aria-live="polite"></p>
           <div class="bts-grid">
             <div class="quiet-card">
               <h3 id="bts-links-title"></h3>
@@ -109,6 +111,57 @@
               <p class="bias-reaction" id="bias-reaction" aria-live="polite"></p>
             </div>
           </div>
+        </section>
+
+        <section class="section-wrap number-section" id="ayo-numbers" aria-labelledby="numbers-title">
+          <div class="section-heading">
+            <span class="eyebrow">Filed under: things Jesse remembers</span>
+            <h2 id="numbers-title">Your numbers, <em>obviously.</em></h2>
+            <p id="numbers-intro"></p>
+          </div>
+          <div class="number-grid">
+            <article class="number-card lucky-card">
+              <span class="number-caption" id="lucky-number-caption"></span>
+              <button class="lucky-four" id="lucky-four" type="button" aria-expanded="false" aria-controls="lucky-four-note">4</button>
+              <p class="number-prompt" id="lucky-number-prompt"></p>
+              <p class="number-reveal" id="lucky-four-note" hidden></p>
+            </article>
+            <article class="number-card code-card">
+              <span class="number-caption" id="love-code-caption"></span>
+              <h3 id="love-code-title"></h3>
+              <p class="code-prompt" id="love-code-prompt"></p>
+              <div class="code-slots" id="code-slots" aria-label="Seven digit code" aria-live="polite"></div>
+              <div class="number-pad" id="number-pad" aria-label="Number keypad"></div>
+              <div class="code-actions">
+                <button class="button button-soft" id="code-clear" type="button"></button>
+              </div>
+              <p class="code-feedback" id="code-feedback" role="status" aria-live="polite"></p>
+              <p class="code-reveal" id="code-reveal" hidden></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-wrap perspective-section" id="aot-story" aria-labelledby="aot-title">
+          <div class="section-heading">
+            <span class="eyebrow">A perspective shift, courtesy of you</span>
+            <h2 id="aot-title">Attack on <em>Titan.</em></h2>
+            <p id="aot-intro"></p>
+          </div>
+          <button class="perspective-card" id="perspective-card" type="button" aria-expanded="false" aria-controls="perspective-reveal">
+            <span class="perspective-stamp" aria-hidden="true">↻</span>
+            <span class="perspective-prompt" id="perspective-prompt"></span>
+            <span class="perspective-tap" id="perspective-tap"></span>
+          </button>
+          <p class="perspective-reveal" id="perspective-reveal" hidden></p>
+        </section>
+
+        <section class="section-wrap poems-section" id="poems" aria-labelledby="poems-title">
+          <div class="section-heading">
+            <span class="eyebrow">Two little things I wanted you to know</span>
+            <h2 id="poems-title">For the <em>soft moments.</em></h2>
+            <p id="poems-intro"></p>
+          </div>
+          <div class="poem-list" id="poem-list"></div>
         </section>
 
         <section class="section-wrap hug-section" id="hug-bank" aria-labelledby="hug-title">
