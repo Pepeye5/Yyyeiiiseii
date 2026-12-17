@@ -25,8 +25,15 @@ window.LOVE_LETTER = {
   ],
   btsIntro: "Purple the whole place up. Jungkook and Jimin are your VIPs, but I’ll let you pick the bias of the moment.",
   favoriteBtsMembers: [
-    { name: "Jungkook", reaction: "Jungkook gets the golden-maknae spotlight. Your taste is noted and respected." },
-    { name: "Jimin", reaction: "Jimin gets the stage-presence-and-soft-smile spotlight. Also an excellent choice." }
+    { name: "Jungkook", short: "JK", title: "Golden maknae energy", reaction: "Jungkook gets the golden-maknae spotlight. The silly-to-sincere switch, the tiny grin, the “I can try” attitude—you saw all of that and picked him.", color: "#a996ff" },
+    { name: "Jimin", short: "JM", title: "Soft centre, sharp stage", reaction: "Jimin gets the stage-presence-and-soft-smile spotlight. Graceful, warm, intense, and somehow still gentle—that was a very Ayo choice.", color: "#f6a9c1" }
+  ],
+  btsDuoLines: [
+    "Jimin brings the softness. Jungkook brings the spark. You picked a duo that can carry the whole room.",
+    "JM for the soft stare. JK for the playful chaos. That is a dangerously good combination.",
+    "One brings elegance, one brings mischief. They also happen to share your VIP section.",
+    "The Jimin and Jungkook pairing: one heart, two unfairly good reasons to press replay.",
+    "You picked the stage duo, but in this corner it becomes the ‘smile at Jesse’s phone’ duo."
   ],
   btsLinksTitle: "A little listening queue",
   btsLinks: ["BTS", "BTS · Tiny Desk", "BTS · live performances"].map((label, index) => ({
@@ -48,7 +55,13 @@ window.LOVE_LETTER = {
   luckyNumber: {
     caption: "AYO’S GO-TO NUMBER",
     prompt: "Tap your number. I remembered, ehn.",
-    reveal: "Four is officially reserved for you. Tap it whenever you need a tiny reminder that someone is very glad you’re in his life."
+    reveal: "Four is officially reserved for you. Tap it whenever you need a tiny reminder that someone is very glad you’re in his life.",
+    clues: [
+      "Nov 4: “scrumptious beautiful majestic smart magical glorious baby” became a frame-worthy sentence.",
+      "Dec 4: 1:27 a.m.—the site, the rereads, and a week that changed.",
+      "Four is where a first joke became real, and where a story began finding a second reader.",
+      "5201314 ends in 4. Your go-to number is tucked inside the code for a lifetime."
+    ]
   },
   loveCode: {
     caption: "A LITTLE NUMBER CODE",
