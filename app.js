@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const c = window.LOVE_LETTER;
-  const defaults = { unlocked: false, chapters: 0, hugs: 2, checked: [], theme: "light", bts: false, jarIndex: 0, jarOrder: [], jarFinished: false, luckyFourSeen: false, loveCodeUnlocked: false, perspectiveSeen: false, favoriteBtsMember: "" };
+  const defaults = { unlocked: false, chapters: 0, hugs: 2, checked: [], theme: "light", bts: false, jarIndex: 0, jarOrder: [], jarFinished: false, luckyFourSeen: false, fourClues: [], loveCodeUnlocked: false, perspectiveSeen: false, favoriteBtsMember: "", btsDuoSeen: false };
   let state = { ...defaults };
   let toastTimer;
   let scoopTimer = null;
@@ -23,6 +23,7 @@
         chapters: Math.max(0, Math.min(c.chapters.length, Number(saved.chapters) || 0)),
         hugs: Math.max(0, Number.isFinite(Number(saved.hugs)) ? Number(saved.hugs) : defaults.hugs),
         checked: Array.isArray(saved.checked) ? saved.checked.filter((item) => Number.isInteger(item)) : [],
+        fourClues: Array.isArray(saved.fourClues) ? saved.fourClues.filter((item) => Number.isInteger(item)) : [],
         jarIndex: Math.max(0, Number(saved.jarIndex) || 0),
         jarOrder: Array.isArray(saved.jarOrder) ? saved.jarOrder.filter((item) => Number.isInteger(item)) : []
       };
@@ -145,23 +146,38 @@
     $("#bias-reaction").textContent = c.biasOptions[0].reaction;
     c.favoriteBtsMembers.forEach((member) => {
       const button = document.createElement("button");
-      button.className = "favorite-bias-button";
+      button.className = "favorite-bias-card";
       button.type = "button";
-      button.textContent = member.name;
+      button.style.setProperty("--member-color", member.color);
+      button.innerHTML = `<span class="bias-monogram">${member.short}</span><span class="bias-copy"><strong>${member.name}</strong><small>${member.title}</small></span><span class="bias-status" aria-hidden="true">VIP</span>`;
       button.setAttribute("aria-pressed", String(state.favoriteBtsMember === member.name));
       button.addEventListener("click", () => {
         state.favoriteBtsMember = member.name;
         $("#favorite-bias-reaction").textContent = member.reaction;
-        $("#favorite-biases").querySelectorAll(".favorite-bias-button").forEach((choice) => {
+        $("#favorite-biases").querySelectorAll(".favorite-bias-card").forEach((choice) => {
           choice.setAttribute("aria-pressed", String(choice === button));
         });
         save();
+        burst(window.innerWidth / 2, window.innerHeight * .42);
         toast(`${member.name} has VIP status. Obviously.`);
       });
       $("#favorite-biases").append(button);
     });
     const savedFavorite = c.favoriteBtsMembers.find((member) => member.name === state.favoriteBtsMember);
     if (savedFavorite) $("#favorite-bias-reaction").textContent = savedFavorite.reaction;
+    const duo = $("#bts-duo");
+    const duoReaction = $("#bts-duo-reaction");
+    duoReaction.textContent = c.btsDuoLines[Math.floor(Math.random() * c.btsDuoLines.length)];
+    duo.setAttribute("aria-expanded", String(state.btsDuoSeen));
+    duoReaction.hidden = !state.btsDuoSeen;
+    duo.addEventListener("click", () => {
+      state.btsDuoSeen = !state.btsDuoSeen;
+      duo.setAttribute("aria-expanded", String(state.btsDuoSeen));
+      duoReaction.hidden = !state.btsDuoSeen;
+      duoReaction.textContent = c.btsDuoLines[Math.floor(Math.random() * c.btsDuoLines.length)];
+      save();
+      toast(state.btsDuoSeen ? "Jimin + Jungkook: duo mode unlocked. 💜" : "Duo card tucked away.");
+    });
     c.btsLinks.forEach((link) => $("#bts-links").append(makeLink(link.label, link.url)));
     c.musicLinks.forEach((link) => {
       const encoded = encodeURIComponent(link.query);
@@ -296,12 +312,10 @@
   };
   const setupLock = () => {
     const form = $("#lock-form");
-    if (state.unlocked) {
-      $("#lock-screen").hidden = true;
-      $("#site-shell").hidden = false;
-      showChatMessages();
-      return;
-    }
+    $("#lock-screen").hidden = false;
+    $("#site-shell").hidden = true;
+    $("#answer").value = "";
+    window.scrollTo({ top: 0, behavior: "instant" });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const value = $("#answer").value.toLowerCase().replace(/\s+/g, "");
@@ -390,6 +404,36 @@
       save();
       toast(state.luckyFourSeen ? "Lucky number 4, reserved for Ayo. 💗" : "The four is hiding again.");
     });
+    const clueList = $("#four-clues");
+    const clueProgress = $("#four-progress");
+    const renderFourClues = () => {
+      clueList.replaceChildren();
+      c.luckyNumber.clues.forEach((clue, index) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "four-clue";
+        item.setAttribute("aria-expanded", String(state.fourClues.includes(index)));
+        item.innerHTML = `<span>4.${index + 1}</span><small>${state.fourClues.includes(index) ? clue : "Tap to unfold"}</small>`;
+        item.addEventListener("click", () => {
+          if (state.fourClues.includes(index)) {
+            state.fourClues = state.fourClues.filter((value) => value !== index);
+          } else {
+            state.fourClues = [...new Set([...state.fourClues, index])];
+            burst(window.innerWidth / 2, item.getBoundingClientRect().top);
+          }
+          save();
+          renderFourClues();
+          if (state.fourClues.length === c.luckyNumber.clues.length) {
+            toast("All four meanings unlocked. Four really is yours.");
+          } else {
+            toast(`${state.fourClues.length} of 4 clues found.`);
+          }
+        });
+        clueList.append(item);
+      });
+      clueProgress.textContent = `${state.fourClues.length} of 4 four-clues unlocked`;
+    };
+    renderFourClues();
 
     let entered = [];
     const slots = $("#code-slots");
@@ -627,6 +671,5 @@
     $("#chat-continue").addEventListener("click", unlockChapter);
     $("#timeline-continue").addEventListener("click", unlockChapter);
     $("#wattpad-link").addEventListener("click", () => toast("Enjoy Last Seen. I’ll be pretending not to check if you’re reading."));
-    if (state.unlocked) $("#site-shell").hidden = false;
   });
 })();
