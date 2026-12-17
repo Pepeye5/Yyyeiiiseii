@@ -99,6 +99,11 @@
           <button class="purple-heart" id="purple-heart" type="button" aria-label="Tap the purple heart for a reminder">♥</button>
           <div class="favorite-biases" id="favorite-biases" aria-label="Your BTS favourites"></div>
           <p class="favorite-bias-reaction" id="favorite-bias-reaction" aria-live="polite"></p>
+          <button class="bts-duo" id="bts-duo" type="button" aria-expanded="false" aria-controls="bts-duo-reaction">
+            <span class="duo-orbit" aria-hidden="true"><i>Jm</i><i>Jk</i></span>
+            <span><strong>Jimin + Jungkook</strong><small id="duo-prompt">Tap for the four-member universe</small></span>
+          </button>
+          <p class="bts-duo-reaction" id="bts-duo-reaction" hidden></p>
           <div class="bts-grid">
             <div class="quiet-card">
               <h3 id="bts-links-title"></h3>
@@ -125,6 +130,8 @@
               <button class="lucky-four" id="lucky-four" type="button" aria-expanded="false" aria-controls="lucky-four-note">4</button>
               <p class="number-prompt" id="lucky-number-prompt"></p>
               <p class="number-reveal" id="lucky-four-note" hidden></p>
+              <div class="four-clues" id="four-clues" aria-label="Four reasons 4 is your number"></div>
+              <p class="four-progress" id="four-progress" aria-live="polite"></p>
             </article>
             <article class="number-card code-card">
               <span class="number-caption" id="love-code-caption"></span>
